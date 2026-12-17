@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AJJRA BLOCKCHAIN</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#081321;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+header{
+ background:#102238;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+}
+
+.logo{
+ color:#54e0a7;
+ font-size:22px;
+ font-weight:bold;
+}
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin:8px;
+ font-size:14px;
+}
+
+.hero{
+ text-align:center;
+ padding:65px 15px;
+ background:linear-gradient(120deg,#102238,#081321);
+}
+
+.hero h1{
+ color:#54e0a7;
+ font-size:38px;
+}
+
+.hero p{color:#bdcbd8}
+
+.btn{
+ background:#54e0a7;
+ color:#081321;
+ padding:13px 25px;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:15px;
+}
+
+.card{
+ background:#14263b;
+ border:1px solid #25435a;
+ padding:22px;
+ border-radius:12px;
+ margin-bottom:15px;
+}
+
+.card h3{color:#54e0a7}
+
+.value{
+ font-size:25px;
+ font-weight:bold;
+}
+
+.status{color:#54e0a7}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+}
+
+td,th{
+ padding:13px;
+ text-align:left;
+ border-bottom:1px solid #294057;
+}
+
+th{color:#54e0a7}
+
+input{
+ width:100%;
+ padding:12px;
+ margin:8px 0;
+ background:#081321;
+ color:white;
+ border:1px solid #34516b;
+ border-radius:6px;
+}
+
+footer{
+ text-align:center;
+ padding:30px;
+ color:#91a5b7;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">AJJRA BLOCKCHAIN</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#network">Network</a>
+<a href="#explorer">Explorer</a>
+<a href="#wallet">Wallet</a>
+</nav>
+
+</header>
+
+<section class="hero" id="home">
+
+<h1>AJJRA BLOCKCHAIN</h1>
+
+<p>Next Generation Layer-1 Blockchain</p>
+
+<p>Secure • Decentralized • Scalable</p>
+
+<button class="btn"
+onclick="location.href='#network'">
+Explore Network
+</button>
+
+</section>
+
+<div class="container" id="network">
+
+<h2>Network Dashboard</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Network Status</h3>
+<div class="value status">TESTNET</div>
+</div>
+
+<div class="card">
+<h3>Native Coin</h3>
+<div class="value">AJR</div>
+</div>
+
+<div class="card">
+<h3>Consensus</h3>
+<div class="value">Proof of Stake</div>
+</div>
+
+<div class="card">
+<h3>Network Type</h3>
+<div class="value">Layer-1</div>
+</div>
+
+</div>
+
+<h2 id="explorer">Blockchain Explorer</h2>
+
+<div class="card">
+
+<table>
+
+<thead>
+<tr>
+<th>Block</th>
+<th>Hash</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="blocks">
+<tr>
+<td colspan="3">No blockchain data connected.</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<h2 id="wallet">AJJRA Wallet</h2>
+
+<div class="card">
+
+<h3>Connect Wallet</h3>
+
+<button class="btn" onclick="connectWallet()">
+Connect MetaMask
+</button>
+
+<p id="walletAddress">Wallet not connected</p>
+
+</div>
+
+<div class="card">
+
+<h3>Network Information</h3>
+
+<p>Blockchain: AJJRA</p>
+<p>Coin Name: AJJRA</p>
+<p>Symbol: AJR</p>
+<p>Network: Testnet Development</p>
+<p>Technology: EVM Compatible (Planned)</p>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 AJJRA BLOCKCHAIN
+
+<br><br>
+
+Powered by AJJRA TECHNO HUB
+
+</footer>
+
+<script>
+
+async function connectWallet(){
+
+ if(!window.ethereum){
+  alert("Please install MetaMask");
+  return;
+ }
+
+ try{
+
+  const accounts=await window.ethereum.request({
+   method:"eth_requestAccounts"
+  });
+
+  document.getElementById("walletAddress").innerText=
+  "Connected: "+accounts[0];
+
+ }catch(error){
+
+  alert("Wallet connection failed");
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
